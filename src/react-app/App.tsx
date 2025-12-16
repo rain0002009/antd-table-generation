@@ -1,65 +1,33 @@
-// src/App.tsx
 
-import { useState } from "react";
-import reactLogo from "./assets/react.svg";
-import viteLogo from "/vite.svg";
-import cloudflareLogo from "./assets/Cloudflare_Logo.svg";
-import honoLogo from "./assets/hono.svg";
-import "./App.css";
+import { ConfigProvider, Layout, Typography } from 'antd';
+import zhCN from 'antd/locale/zh_CN';
+import dayjs from 'dayjs';
+import 'dayjs/locale/zh-cn';
+import WizardGenerator from './components/WizardGenerator';
+import './App.css'
+
+dayjs.locale('zh-cn');
+
+const { Header, Content, Footer } = Layout;
+const { Title } = Typography;
 
 function App() {
-	const [count, setCount] = useState(0);
-	const [name, setName] = useState("unknown");
-
 	return (
-		<>
-			<div>
-				<a href="https://vite.dev" target="_blank">
-					<img src={viteLogo} className="logo" alt="Vite logo" />
-				</a>
-				<a href="https://react.dev" target="_blank">
-					<img src={reactLogo} className="logo react" alt="React logo" />
-				</a>
-				<a href="https://hono.dev/" target="_blank">
-					<img src={honoLogo} className="logo cloudflare" alt="Hono logo" />
-				</a>
-				<a href="https://workers.cloudflare.com/" target="_blank">
-					<img
-						src={cloudflareLogo}
-						className="logo cloudflare"
-						alt="Cloudflare logo"
-					/>
-				</a>
-			</div>
-			<h1>Vite + React + Hono + Cloudflare</h1>
-			<div className="card">
-				<button
-					onClick={() => setCount((count) => count + 1)}
-					aria-label="increment"
-				>
-					count is {count}
-				</button>
-				<p>
-					Edit <code>src/App.tsx</code> and save to test HMR
-				</p>
-			</div>
-			<div className="card">
-				<button
-					onClick={() => {
-						fetch("/api/")
-							.then((res) => res.json() as Promise<{ name: string }>)
-							.then((data) => setName(data.name));
-					}}
-					aria-label="get name"
-				>
-					Name from API is: {name}
-				</button>
-				<p>
-					Edit <code>worker/index.ts</code> to change the name
-				</p>
-			</div>
-			<p className="read-the-docs">Click on the logos to learn more</p>
-		</>
+		<ConfigProvider locale={zhCN}>
+			<Layout className="min-h-screen flex flex-col">
+				<Header className="flex items-center bg-white border-b border-gray-200 px-6 h-16 shadow-sm sticky top-0 z-10">
+					<Title level={4} style={{ margin: 0 }}>Antd Table Config Generator</Title>
+				</Header>
+				<Content className="p-6 bg-gray-50 flex-1">
+					<div className="max-w-7xl mx-auto">
+						<WizardGenerator />
+					</div>
+				</Content>
+				<Footer className="text-center text-gray-400 py-4 bg-gray-50">
+					Antd Table Generator ©{new Date().getFullYear()}
+				</Footer>
+			</Layout>
+		</ConfigProvider>
 	);
 }
 
